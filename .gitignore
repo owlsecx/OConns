@@ -1,0 +1,20 @@
+# Go build output
+/oconns
+/OConns
+*.exe
+*.test
+*.out
+
+# Go workspace
+go.work
+go.work.sum
+
+# OConns runtime files
+.oconns.json
+.oconns_history.json
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

@@ -1,0 +1,13 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OConns
+Comment=Socket and connection inspector — processes, listeners, exposure audit, live monitor
+Exec=OConns
+Icon=/usr/share/icons/Owl.png
+Terminal=true
+Categories=ONet;
+Keywords=OConns;owlsec;security;connections;sockets;netstat;ss;ports;listeners;exposure;
+StartupNotify=true
