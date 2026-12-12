@@ -18,7 +18,7 @@ import (
 
 const (
 	appName    = "OConns"
-	appVersion = "1.0.1"
+	appVersion = "1.0"
 	appAuthor  = "khaled.s.haddad"
 	appWebsite = "owlsec.org"
 	appTagline = "Socket & Connection Inspector"
