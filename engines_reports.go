@@ -62,9 +62,6 @@ func connReport(which, title string, onlyListen bool, withProc bool) (*Report, e
 		r.Note("Run as root to see processes owned by other users.")
 	}
 	r.SetTable(socketHeaders(withProc), socketRows(socks, withProc))
-	if len(socks) > CFG.Rows {
-		r.Note(fmt.Sprintf("Showing %d of %d — raise 'Rows in tables' or save the report.", CFG.Rows, len(socks)))
-	}
 	return r, nil
 }
 
@@ -126,10 +123,7 @@ func peersReport() (*Report, error) {
 	sort.SliceStable(ks, func(i, j int) bool { return ks[i].v > ks[j].v })
 	r.AddHL("Distinct peers", strconv.Itoa(len(ks)))
 	var rows [][]string
-	for i, e := range ks {
-		if i >= CFG.Rows {
-			break
-		}
+	for _, e := range ks {
 		note := ""
 		if e.v >= 20 {
 			note = color("⚠ high fan-out", cOrange)

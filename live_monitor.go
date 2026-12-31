@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-func runMonitor(ctx context.Context, interval time.Duration, dur time.Duration) (*Report, error) {
+func runMonitor(ctx context.Context, interval time.Duration, dur time.Duration, quiet bool) (*Report, error) {
 	if _, err := gather("tcp"); err != nil {
 		return nil, err
 	}
@@ -24,7 +24,7 @@ func runMonitor(ctx context.Context, interval time.Duration, dur time.Duration) 
 		defer t.Stop()
 		deadline = t.C
 	}
-	live := stdoutTTY
+	live := stdoutTTY && !quiet
 	if live {
 		fmt.Print(cursorHide)
 		defer fmt.Print(cursorShow)
@@ -59,7 +59,7 @@ loop:
 			}
 			if live {
 				renderMonitor(socks, est, lis, newConns, time.Since(start), dur)
-			} else {
+			} else if !quiet { // JSON output holds nothing but the report
 				for _, s := range fresh {
 					fmt.Printf("%s  NEW %s → %s  %s\n", time.Now().Format("15:04:05"), addrPort(s.Local, s.LPort), addrPort(s.Remote, s.RPort), s.Proc)
 				}

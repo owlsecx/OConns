@@ -4,17 +4,17 @@
 TCP/UDP sockets · owning processes · listeners · exposure audit · live monitor</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000" alt="Platform Linux"/>
-  <img src="https://img.shields.io/badge/Category-ONet-0a0a0a?style=flat-square&labelColor=b30000" alt="Category ONet"/>
-  <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
-  <img src="https://img.shields.io/badge/Go-1.21%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Go 1.21+"/>
-  <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000" alt="Deps stdlib only"/>
-  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-ONet-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Go-1.21%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/OConns/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://github.com/owlsecx/OConns/releases/tag/v2.0.0"><b>⬇️ Download v2.0.0</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
@@ -61,6 +61,8 @@ dependencies, so it drops onto any Linux box including the locked-down ones.
 - **Live monitor** — refresh at an interval for a duration (or until Ctrl+C).
 - **Exposure audit** — findings and an overall grade.
 - **Reports** — TXT, JSON, Markdown, CSV, SARIF.
+- **Comparison** with an earlier report: new and gone sockets, new and resolved findings
+- **HTML** report
 
 ---
 
@@ -75,7 +77,7 @@ dependencies, so it drops onto any Linux box including the locked-down ones.
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `OConns` from the
-[v1.0 release](https://github.com/owlsecx/OConns/releases/tag/v1.0):
+[v2.0.0 release](https://github.com/owlsecx/OConns/releases/tag/v2.0.0):
 
 ```bash
 chmod +x OConns
@@ -107,6 +109,9 @@ OConns --audit                          # exposure audit + grade
 OConns --monitor -t 30 --interval 2     # live monitor for 30 s
 OConns --audit --save report.sarif      # export findings
 OConns --version
+
+OConns --listen --save monday.json          # keep a state
+OConns --listen --baseline monday.json      # which listeners are new since then?
 ```
 
 Run as root for complete process-to-socket mapping; without it, sockets owned by
@@ -128,6 +133,7 @@ go.mod
 OConns.desktop
 app.go
 banner.go
+compare.go
 cli_mode.go
 config_history.go
 engines_reports.go
@@ -135,6 +141,7 @@ exposure_audit.go
 formatting.go
 formatting_stats.go
 help_box.go
+html.go
 input_cancellation.go
 interactive_modules.go
 live_monitor.go

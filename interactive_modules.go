@@ -70,7 +70,7 @@ func moduleMonitor(ctx context.Context) {
 	dur := askInt("Duration in seconds (0 = until Ctrl+C)", 0, 0, 86400)
 	iv := askFloat("Refresh interval in seconds", 1, 0.2, 60)
 	clearScreen()
-	r, err := runMonitor(ctx, time.Duration(iv*float64(time.Second)), secs(dur))
+	r, err := runMonitor(ctx, time.Duration(iv*float64(time.Second)), secs(dur), false)
 	if handleErr(err) {
 		finishReport(r)
 	}
@@ -90,6 +90,7 @@ func init() {
 		{"6", cCyan, "Filter by Port", "All sockets on one port", modulePort},
 		{"7", cMagenta, "Exposure Audit", "World-exposed & risky services", moduleAudit},
 		{"8", cMagenta, "Live Monitor", "Watch new connections in real time", moduleMonitor},
+		{"C", cMagenta, "Compare Reports", "What changed between two JSON reports", moduleCompare},
 		{"S", cYellow, "Settings", "User resolution, rows", moduleSettings},
 		{"H", cYellow, "History", "View & search past operations", showHistory},
 		{"?", cBlue, "Help", "Usage guide", showHelp},
@@ -108,6 +109,8 @@ func toolHelp(h helpBox) {
 		"OConns --tcp                 OConns --udp        OConns --listen",
 		"OConns --states              OConns --peers      OConns --port 443",
 		"OConns --audit --json        (exit 3 on HIGH/CRITICAL exposure)",
-		"OConns --monitor -t 30       OConns --listen --json")
+		"OConns --monitor -t 30       OConns --listen --json",
+		"OConns --listen --save monday.json",
+		"OConns --listen --baseline monday.json   (what is new since)")
 	h.End()
 }

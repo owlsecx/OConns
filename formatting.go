@@ -42,10 +42,7 @@ func isLoopback(ip string) bool {
 
 func socketRows(socks []socket, withProc bool) [][]string {
 	var rows [][]string
-	for i, s := range socks {
-		if i >= CFG.Rows {
-			break
-		}
+	for _, s := range socks {
 		svc := serviceName(s.LPort)
 		if svc == "" {
 			svc = serviceName(s.RPort)

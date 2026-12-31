@@ -33,7 +33,9 @@ func cliUsage() {
 	u.F("--no-resolve", "Do not resolve UID → user name")
 	u.H("Output")
 	u.F("--json", "Print the report as JSON")
-	u.F("--save FILE", "Save as .txt .json .md .csv .sarif")
+	u.F("--save FILE", "Save as .txt .json .md .csv .sarif .html")
+	u.F("--baseline FILE", "Show what changed since an earlier JSON report")
+	u.F("--compare A,B", "Compare two JSON reports")
 	u.F("--no-color", "Disable ANSI colours")
 	u.F("--version", "Show version")
 }
@@ -62,6 +64,8 @@ func cliMain(args []string) int {
 	fs.BoolVar(&noResolve, "no-resolve", false, "")
 	fs.BoolVar(&jsonOut, "json", false, "")
 	fs.StringVar(&saveFile, "save", "", "")
+	fs.StringVar(&baselineFile, "baseline", "", "")
+	compare := fs.String("compare", "", "")
 	fs.BoolVar(&noCol, "no-color", false, "")
 	fs.BoolVar(&ver, "version", false, "")
 	fs.BoolVar(&help, "help", false, "")
@@ -86,6 +90,14 @@ func cliMain(args []string) int {
 	if ver {
 		fmt.Println(appName, appVersion)
 		return 0
+	}
+	if *compare != "" {
+		r, err := compareFiles(*compare)
+		code := cliFinish(r, err, jsonOut, saveFile)
+		if code == 0 && hasStrong(r) {
+			return 3
+		}
+		return code
 	}
 	var r *Report
 	var err error
@@ -114,13 +126,16 @@ func cliMain(args []string) int {
 			return code
 		}
 	case monitor:
+		if interval < 0.05 {
+			return cliFail("--interval must be at least 0.05 seconds")
+		}
 		installSignals()
 		ctx := beginOp()
 		defer endOp()
 		if stdoutTTY && !jsonOut {
 			clearScreen()
 		}
-		r, err = runMonitor(ctx, time.Duration(interval*float64(time.Second)), secs(dur))
+		r, err = runMonitor(ctx, time.Duration(interval*float64(time.Second)), secs(dur), jsonOut)
 	default:
 		r, err = connReport("tcp", "TCP Connections", false, true)
 	}
